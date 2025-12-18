@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>員工假期申請單</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: grid;
+            gap: 15px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #message {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>員工假期申請單</h1>
+        <form id="leaveForm">
+            <label for="employeeName">員工姓名 *</label>
+            <input type="text" id="employeeName" name="employeeName" required>
+
+            <label for="employeeId">員工編號</label>
+            <input type="text" id="employeeId" name="employeeId">
+
+            <label for="department">部門 *</label>
+            <input type="text" id="department" name="department" required>
+
+            <label for="leaveType">請假類型 *</label>
+            <select id="leaveType" name="leaveType" required>
+                <option value="">請選擇</option>
+                <option value="事假">事假</option>
+                <option value="病假">病假</option>
+                <option value="特休假">特休假</option>
+                <option value="婚假">婚假</option>
+                <option value="喪假">喪假</option>
+                <option value="產假">產假</option>
+                <option value="陪產假">陪產假</option>
+                <option value="生理假">生理假</option>
+                <option value="公假">公假</option>
+                <option value="其他">其他</option>
+            </select>
+
+            <div class="row">
+                <div>
+                    <label for="startDate">開始日期 *</label>
+                    <input type="date" id="startDate" name="startDate" required>
+                </div>
+                <div>
+                    <label for="endDate">結束日期 *</label>
+                    <input type="date" id="endDate" name="endDate" required>
+                </div>
+            </div>
+
+            <label for="reason">請假事由 *</label>
+            <textarea id="reason" name="reason" rows="5" required></textarea>
+
+            <label for="contact">代理人或聯絡方式</label>
+            <input type="text" id="contact" name="contact">
+
+            <button type="submit">提交申請</button>
+        </form>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        document.getElementById('leaveForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // 防止實際提交（靜態頁面）
+
+            // 簡單驗證（瀏覽器已內建 required）
+            if (this.checkValidity()) {
+                document.getElementById('message').innerHTML = '<strong>申請提交成功！</strong><br>您的請假申請已送出，請等待主管審核。';
+                document.getElementById('message').style.color = 'green';
+                this.reset(); // 清空表單
+            } else {
+                document.getElementById('message').innerHTML = '<strong>請填寫所有必填欄位！</strong>';
+                document.getElementById('message').style.color = 'red';
+            }
+        });
+    </script>
+</body>
+</html>
